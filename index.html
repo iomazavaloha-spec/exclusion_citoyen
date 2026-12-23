@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exclusion citoyenne, gouvernance &amp; audit social — Madagascar</title>
+
+  <!-- SEO + OG -->
+  <meta name="description" content="Analyse structurelle de l'exclusion citoyenne, de la gouvernance locale et grille d'audit social interactive à Madagascar." />
+  <meta name="author" content="TANY MASINA" />
+  <meta name="keywords" content="Madagascar, gouvernance, citoyenneté, audit social, fokontany, décentralisation, redevabilité" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Exclusion citoyenne, gouvernance & audit social — Madagascar" />
+  <meta property="og:description" content="Analyse structurelle et grille d'audit social citoyen interactive pour évaluer la gouvernance locale à Madagascar." />
+  <meta property="og:url" content="https://iomazavaloha-spec.github.io/citoyennet-_castes/" />
+
+  <meta name="theme-color" content="#0f0a1a" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            /* Thème dark violet */
+            parchemin: '#0f0a1a',      /* fond principal (was cream) */
+            sable: '#1c1230',          /* surface (was beige) */
+            brique: '#e07856',         /* corail chaud */
+            briqueFonce: '#f0a080',
+            foret: '#a78bfa',          /* violet */
+            foretClair: '#c4b5fd',
+            ocre: '#e6b86a',           /* ambre */
+            encre: '#f0e6f8',          /* texte clair */
+            ardoise: '#a898bb',        /* texte atténué */
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0f0a1a;
+      color: #f0e6f8;
+      font-family: 'Inter', system-ui, sans-serif;
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(167, 139, 250, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 80% 100%, rgba(224, 120, 86, 0.06) 0%, transparent 45%);
+    }
+
+    h1, h2, h3, .font-editorial {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+
+    .card-surface {
+      background: #1a1228;
+      border: 1px solid rgba(167, 139, 250, 0.18);
+      box-shadow: 0 4px 24px -8px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Sélection */
+    ::selection {
+      background-color: rgba(167, 139, 250, 0.35);
+      color: #f0e6f8;
+    }
+
+    /* ---------- FAB (bouton flottant) ---------- */
+    .menu-fab {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 1100;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+      border: 1px solid rgba(240, 230, 248, 0.25);
+      color: #f0e6f8;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 24px rgba(124, 58, 237, 0.45);
+      transition: all 0.2s ease;
+    }
+    .menu-fab:hover {
+      transform: scale(1.06);
+      box-shadow: 0 8px 30px rgba(124, 58, 237, 0.65);
+      border-color: #e6b86a;
+    }
+    .menu-fab svg { width: 24px; height: 24px; }
+
+    /* ---------- OVERLAY ---------- */
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 2, 12, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 1150;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .menu-overlay.open { opacity: 1; visibility: visible; }
+
+    /* ---------- TIROIR MENU ---------- */
+    .menu-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 360px;
+      max-width: 88vw;
+      background: #1a1228;
+      border-right: 1px solid rgba(167, 139, 250, 0.25);
+      z-index: 1200;
+      transform: translateX(-100%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 8px 0 40px rgba(0, 0, 0, 0.7);
+    }
+    .menu-drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 18px;
+      border-bottom: 1px solid rgba(167, 139, 250, 0.2);
+      background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%);
+      color: #f0e6f8;
+    }
+    .drawer-header h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f0e6f8;
+      letter-spacing: 0.3px;
+    }
+    .drawer-header .progress-badge {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(240, 230, 248, 0.22);
+      color: #f0e6f8;
+      font-weight: 600;
+      margin-left: auto;
+    }
+    .drawer-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f0e6f8;
+      cursor: pointer;
+      font-size: 1.3rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .drawer-close:hover { background: rgba(230, 184, 106, 0.35); }
+
+    .drawer-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+    }
+
+    /* Search in drawer */
+    .search-box { margin-bottom: 10px; }
+    .search-box input {
+      width: 100%;
+      border-radius: 12px;
+      background: #251a3a;
+      border: 1px solid rgba(167, 139, 250, 0.25);
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      color: #f0e6f8;
+      outline: none;
+    }
+    .search-box input::placeholder { color: rgba(168, 152, 187, 0.7); }
+    .search-box input:focus {
+      border-color: #e6b86a;
+      box-shadow: 0 0 0 2px rgba(230, 184, 106, 0.25);
+    }
+    .search-results { margin-bottom: 10px; }
+    .search-result {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 11px;
+      margin-bottom: 5px;
+      border-radius: 9px;
+      background: #251a3a;
+      border: 1px solid rgba(167, 139, 250, 0.2);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #c4b5fd;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .search-result:hover {
+      background: #7c3aed;
+      color: #f0e6f8;
+      border-color: #7c3aed;
+    }
+    .search-result-count {
+      background: rgba(230, 184, 106, 0.25);
+      color: #e6b86a;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .search-result:hover .search-result-count {
+      background: rgba(240, 230, 248, 0.25);
+      color: #f0e6f8;
+    }
+
+    .drawer-link {
+      display: block;
+      padding: 11px 14px;
+      margin-bottom: 6px;
+      border-radius: 11px;
+      background: #251a3a;
+      border: 1px solid rgba(167, 139, 250, 0.2);
+      color: #f0e6f8;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .drawer-link:hover {
+      background: #2f2148;
+      border-color: #e6b86a;
+    }
+    .drawer-link.active {
+      background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+      color: #f0e6f8;
+      border-color: transparent;
+      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.45);
+    }
+
+    /* ---------- PAGINATION ---------- */
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 88px 20px 200px;
+    }
+    section.part-section { display: none; }
+    section.part-section.active {
+      display: block;
+      animation: fadeInUp 0.35s ease;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- CRÉDIT AUTEUR ---------- */
+    .credit {
+      position: fixed;
+      left: 50%;
+      bottom: 82px;
+      transform: translateX(-50%);
+      z-index: 998;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #a898bb;
+      background: rgba(26, 18, 40, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 5px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(167, 139, 250, 0.25);
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+    .credit strong { color: #c4b5fd; }
+
+    /* ---------- BARRE PAGINATION ---------- */
+    .pager-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(26, 18, 40, 0.96);
+      backdrop-filter: blur(12px);
+      color: #f0e6f8;
+      padding: 9px 14px;
+      border-radius: 999px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+      max-width: calc(100vw - 24px);
+      border: 1px solid rgba(167, 139, 250, 0.25);
+    }
+    .pager-btn {
+      appearance: none;
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      background: rgba(167, 139, 250, 0.15);
+      color: #f0e6f8;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease, color 0.15s ease;
+    }
+    .pager-btn:hover:not(:disabled) {
+      background: #a78bfa;
+      border-color: #a78bfa;
+      color: #0f0a1a;
+    }
+    .pager-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .pager-status {
+      font-size: 0.84rem;
+      color: #c4b5fd;
+      white-space: nowrap;
+      padding: 0 6px;
+      max-width: 280px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Print */
+    @media print {
+      .menu-fab, .menu-overlay, .menu-drawer, .pager-bar, .credit, .no-print {
+        display: none !important;
+      }
+      section.part-section { display: block !important; }
+      .page { padding: 0; max-width: 100%; }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      .card-surface {
+        background: #FFFFFF !important;
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        break-inside: avoid;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page { padding: 80px 14px 220px; }
+      .pager-status { display: none; }
+      .credit { font-size: 0.62rem; bottom: 76px; padding: 4px 12px; }
+      .drawer-header h2 { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ============ FAB ============ -->
+  <button class="menu-fab" id="menuToggle" aria-label="Ouvrir le sommaire" aria-controls="menuDrawer" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+      <line x1="4" y1="7" x2="20" y2="7"/>
+      <line x1="4" y1="12" x2="20" y2="12"/>
+      <line x1="4" y1="17" x2="20" y2="17"/>
+    </svg>
+  </button>
+
+  <!-- ============ OVERLAY ============ -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+
+  <!-- ============ TIROIR ============ -->
+  <nav class="menu-drawer" id="menuDrawer" aria-label="Sommaire">
+    <div class="drawer-header">
+      <h2>Sommaire</h2>
+      <span class="progress-badge" id="navProgress">1 / 4</span>
+      <button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button>
+    </div>
+    <div class="drawer-content">
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="Rechercher (mines, dina, budget...)" aria-label="Rechercher" />
+      </div>
+      <div id="searchResults" class="search-results"></div>
+
+      <a href="#synthese" class="drawer-link active" data-part="0">1. En-tête &amp; Synthèse</a>
+      <a href="#fokontany-communes" class="drawer-link" data-part="1">2. Fokontany &amp; Communes</a>
+      <a href="#secteurs-axes" class="drawer-link" data-part="2">3. 5 Secteurs &amp; Axes</a>
+      <a href="#audit-social" class="drawer-link" data-part="3">4. Grille d'Audit Social</a>
+    </div>
+  </nav>
+
+  <!-- ============ CONTENU PAGINÉ ============ -->
+  <main class="page" id="contentRoot">
+
+    <!-- ========== PARTIE 1 : SYNTHÈSE ========== -->
+    <section id="synthese" class="part-section active space-y-8" data-title="1. En-tête &amp; Synthèse">
+
+      <div class="card-surface rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-48 h-48 bg-brique/10 rounded-bl-full pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-56 h-56 bg-foret/5 rounded-tr-full pointer-events-none"></div>
+        <div class="relative space-y-5">
+          <div class="inline-flex items-center gap-2 rounded-full bg-sable border border-foret/30 px-3.5 py-1 text-xs font-medium text-foretClair">
+            <span class="w-2 h-2 rounded-full bg-brique"></span>
+            Synthèse interactive • Madagascar
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-foretClair leading-tight tracking-tight">
+            L'exclusion du citoyen dans la gouvernance et le développement à Madagascar
+          </h1>
+
+          <p class="text-base sm:text-lg text-ardoise leading-relaxed max-w-4xl">
+            À Madagascar, l'exclusion du citoyen de la gouvernance et du développement n'est pas un simple « manque d'intérêt » de la population : c'est un <strong class="text-encre">phénomène structurel</strong>, nourri par la centralisation du pouvoir, l'opacité budgétaire, la fracture territoriale et des crises politiques récurrentes. Les mobilisations sociales massives — notamment celles portées par la jeunesse autour des pénuries d'eau, d'électricité et de la corruption — et la bascule politique d'octobre 2025 ont rappelé à quel point cette mise à l'écart alimente la défiance.
+          </p>
+
+          <div class="pt-4">
+            <p class="text-xs font-semibold uppercase tracking-wider text-brique mb-3">La boucle structurelle de l'exclusion</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+              <button type="button" data-loop="1" class="loop-step text-left rounded-2xl border border-foret/25 bg-sable p-4 hover:border-brique transition">
+                <span class="text-xs font-bold text-brique">01 • LOCAL</span>
+                <p class="font-semibold text-sm text-encre mt-1">Participation locale faible</p>
+                <p class="text-xs text-ardoise mt-1">Fokontany &amp; communes peu décisionnaires.</p>
+              </button>
+              <button type="button" data-loop="2" class="loop-step text-left rounded-2xl border border-foret/25 bg-sable p-4 hover:border-brique transition">
+                <span class="text-xs font-bold text-brique">02 • GOUVERNANCE</span>
+                <p class="font-semibold text-sm text-encre mt-1">Opacité &amp; clientélisme</p>
+                <p class="text-xs text-ardoise mt-1">Accès limité aux budgets et arbitrages.</p>
+              </button>
+              <button type="button" data-loop="3" class="loop-step text-left rounded-2xl border border-foret/25 bg-sable p-4 hover:border-brique transition">
+                <span class="text-xs font-bold text-brique">03 • LIEN SOCIAL</span>
+                <p class="font-semibold text-sm text-encre mt-1">Défiance envers l'État</p>
+                <p class="text-xs text-ardoise mt-1">Fracture civique et cycles de rupture.</p>
+              </button>
+              <button type="button" data-loop="4" class="loop-step text-left rounded-2xl border border-foret/25 bg-sable p-4 hover:border-brique transition">
+                <span class="text-xs font-bold text-brique">04 • ÉCONOMIE</span>
+                <p class="font-semibold text-sm text-encre mt-1">Déséquilibres sectoriels</p>
+                <p class="text-xs text-ardoise mt-1">Mines, foncier, finance, école, santé.</p>
+              </button>
+            </div>
+            <div id="loopDetailBox" class="mt-3 rounded-2xl bg-foret/15 border border-foret/40 text-foretClair px-5 py-3.5 text-sm leading-relaxed">
+              Cliquez sur une étape de la boucle pour lire son articulation avec l'ensemble du diagnostic.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-bold text-foretClair">Les principaux leviers d'exclusion</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <article class="card-surface rounded-2xl p-5 space-y-2">
+            <h3 class="font-semibold text-base text-briqueFonce">Centralisation et décentralisation inachevée</h3>
+            <p class="text-sm text-ardoise leading-relaxed">Moyens financiers, techniques et décisionnels concentrés au sommet ; concertations locales souvent formelles ou justificatives.</p>
+          </article>
+          <article class="card-surface rounded-2xl p-5 space-y-2">
+            <h3 class="font-semibold text-base text-briqueFonce">Opacité de l'information et du budget</h3>
+            <p class="text-sm text-ardoise leading-relaxed">Accès restreint aux budgets communaux, contrats publics et critères d'attribution des aides, freinant le contrôle démocratique.</p>
+          </article>
+          <article class="card-surface rounded-2xl p-5 space-y-2">
+            <h3 class="font-semibold text-base text-briqueFonce">Fracture socio-économique et géographique</h3>
+            <p class="text-sm text-ardoise leading-relaxed">Pauvreté, forte informalité et enclavement (notamment rural ou du Grand Sud) : survie quotidienne vs. citoyenneté à deux vitesses.</p>
+          </article>
+          <article class="card-surface rounded-2xl p-5 space-y-2">
+            <h3 class="font-semibold text-base text-briqueFonce">Exclusion des groupes vulnérables</h3>
+            <p class="text-sm text-ardoise leading-relaxed">Jeunes démographiquement majoritaires, femmes, riverains de projets extractifs et personnes discriminées peu audibles dans les arbitrages.</p>
+          </article>
+          <article class="card-surface rounded-2xl p-5 space-y-2 md:col-span-2 lg:col-span-2">
+            <h3 class="font-semibold text-base text-briqueFonce">Déconnexion entre « projets » et « développement »</h3>
+            <p class="text-sm text-ardoise leading-relaxed">Grands programmes d'investissement ou d'extraction fréquemment perçus comme parachutés, sans consultation préalable crédible ni retombées locales tangibles.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-bold text-foretClair">Ce que coûte cette exclusion au pays</h2>
+        <div class="card-surface rounded-2xl overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[600px]">
+            <thead>
+              <tr class="bg-sable border-b border-foret/25 text-xs uppercase tracking-wider text-foretClair">
+                <th class="py-3.5 px-5 font-semibold">Dimension</th>
+                <th class="py-3.5 px-5 font-semibold">Conséquence observée</th>
+                <th class="py-3.5 px-5 font-semibold">Effet sur la trajectoire nationale</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-foret/15 text-sm">
+              <tr>
+                <td class="py-3.5 px-5 font-semibold text-encre">Légitimité institutionnelle</td>
+                <td class="py-3.5 px-5 text-ardoise">Défiance durable envers l'État et les élus</td>
+                <td class="py-3.5 px-5 text-ardoise">Instabilité politique et cycles de rupture</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-5 font-semibold text-encre">Efficacité publique</td>
+                <td class="py-3.5 px-5 text-ardoise">Projets mal adaptés aux réalités de terrain</td>
+                <td class="py-3.5 px-5 text-ardoise">Gaspillage de ressources rares et maintenance défaillante</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-5 font-semibold text-encre">Cohésion sociale</td>
+                <td class="py-3.5 px-5 text-ardoise">Sentiment d'injustice territoriale et sociale</td>
+                <td class="py-3.5 px-5 text-ardoise">Polarisation et tensions autour des ressources</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-5 font-semibold text-encre">Capital humain</td>
+                <td class="py-3.5 px-5 text-ardoise">Sous-mobilisation des compétences locales</td>
+                <td class="py-3.5 px-5 text-ardoise">Fuite des talents ou repli sur l'informel</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-bold text-foretClair">5 pistes concrètes pour réintégrer le citoyen</h2>
+        <ol class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <li class="card-surface rounded-2xl p-5 flex gap-4">
+            <span class="w-8 h-8 rounded-xl bg-foret text-parchemin font-bold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h3 class="font-semibold text-encre">Rendre l'information opposable et lisible</h3>
+              <p class="text-sm text-ardoise mt-1">Publier budgets locaux/nationaux en formats simples (malgache, « budget citoyen ») et suivre publiquement les chantiers.</p>
+            </div>
+          </li>
+          <li class="card-surface rounded-2xl p-5 flex gap-4">
+            <span class="w-8 h-8 rounded-xl bg-foret text-parchemin font-bold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h3 class="font-semibold text-encre">Institutionnaliser la redevabilité de proximité</h3>
+              <p class="text-sm text-ardoise mt-1">Audits sociaux citoyens, commissions mixtes sur les ressources locales et mécanismes de plainte protégés.</p>
+            </div>
+          </li>
+          <li class="card-surface rounded-2xl p-5 flex gap-4">
+            <span class="w-8 h-8 rounded-xl bg-foret text-parchemin font-bold text-sm flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h3 class="font-semibold text-encre">Renforcer le tissu intermédiaire</h3>
+              <p class="text-sm text-ardoise mt-1">Soutenir l'autonomie financière et juridique des associations locales, coopératives, syndicats et mouvements de jeunes.</p>
+            </div>
+          </li>
+          <li class="card-surface rounded-2xl p-5 flex gap-4">
+            <span class="w-8 h-8 rounded-xl bg-foret text-parchemin font-bold text-sm flex items-center justify-center shrink-0">4</span>
+            <div>
+              <h3 class="font-semibold text-encre">Lier fiscalité et services visibles</h3>
+              <p class="text-sm text-ardoise mt-1">Rendre vérifiable le lien entre prélèvements locaux, sécurité, voirie, eau ou école.</p>
+            </div>
+          </li>
+          <li class="card-surface rounded-2xl p-5 flex gap-4 md:col-span-2">
+            <span class="w-8 h-8 rounded-xl bg-brique text-parchemin font-bold text-sm flex items-center justify-center shrink-0">5</span>
+            <div>
+              <h3 class="font-semibold text-encre">Sécuriser l'espace civique</h3>
+              <p class="text-sm text-ardoise mt-1">Protéger la liberté d'expression, l'accès aux médias et la concertation foncière ou minière afin que la rue ne reste pas le seul canal d'alerte.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== PARTIE 2 : FOKONTANY & COMMUNES ========== -->
+    <section id="fokontany-communes" class="part-section space-y-8" data-title="2. Fokontany &amp; Communes">
+
+      <div class="border-b border-foret/25 pb-4">
+        <p class="text-xs font-semibold uppercase tracking-wider text-brique">Échelon de proximité</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-foretClair mt-1">Mécanismes de participation au fokontany et aux communes</h2>
+        <p class="text-sm sm:text-base text-ardoise mt-2 max-w-3xl">
+          Un double registre — juridique/coutumier et opérationnel — qui fonctionne encore trop souvent comme courroie de transmission de l'information plutôt que comme lieu de codécision.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="card-surface rounded-2xl p-6 space-y-2 border-l-4 border-l-foret">
+          <h3 class="font-semibold text-lg text-foretClair">Le fokontany et le Fokonolona</h3>
+          <p class="text-sm text-ardoise leading-relaxed">
+            L'<strong class="text-encre">article 152 de la Constitution</strong> présente le <em>Fokonolona</em> organisé en fokontany comme la base du développement et de la cohésion socioculturelle et environnementale. Ses représentants participent à l'élaboration du programme de développement communal.
+          </p>
+        </div>
+        <div class="card-surface rounded-2xl p-6 space-y-2 border-l-4 border-l-brique">
+          <h3 class="font-semibold text-lg text-briqueFonce">La commune (CTD) &amp; redevabilité sociale</h3>
+          <p class="text-sm text-ardoise leading-relaxed">
+            Dotée d'un conseil délibérant et d'un exécutif (le maire), elle exerce les compétences de proximité (besoins, services, part des ristournes minières). La <strong class="text-encre">loi n° 2014-020</strong> intègre le principe de <strong class="text-encre">redevabilité sociale</strong> dans la gestion des collectivités.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-surface rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="font-editorial font-semibold text-xl text-foretClair">Cartographie interactive des mécanismes de terrain</h3>
+          <div class="flex flex-wrap gap-2 no-print" role="group" aria-label="Filtrer par niveau">
+            <button type="button" data-level="all" class="level-filter-btn rounded-xl px-3.5 py-1.5 text-xs font-semibold bg-foret text-parchemin">Tous</button>
+            <button type="button" data-level="Fokontany" class="level-filter-btn rounded-xl px-3.5 py-1.5 text-xs font-semibold bg-sable text-encre hover:bg-foret/20">Fokontany</button>
+            <button type="button" data-level="Commune" class="level-filter-btn rounded-xl px-3.5 py-1.5 text-xs font-semibold bg-sable text-encre hover:bg-foret/20">Commune</button>
+            <button type="button" data-level="Transverse" class="level-filter-btn rounded-xl px-3.5 py-1.5 text-xs font-semibold bg-sable text-encre hover:bg-foret/20">Transverse</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead>
+              <tr class="bg-sable border-b border-foret/25 text-xs uppercase tracking-wider text-foretClair">
+                <th class="py-3 px-4 font-semibold">Niveau</th>
+                <th class="py-3 px-4 font-semibold">Mécanisme</th>
+                <th class="py-3 px-4 font-semibold">Rôle attendu</th>
+                <th class="py-3 px-4 font-semibold">Limites fréquentes</th>
+              </tr>
+            </thead>
+            <tbody id="mechanismsBody" class="divide-y divide-foret/15 text-sm">
+              <tr data-level="Fokontany">
+                <td class="py-3.5 px-4"><span class="rounded-lg bg-foret/15 text-foretClair px-2.5 py-1 text-xs font-semibold">Fokontany</span></td>
+                <td class="py-3.5 px-4 font-semibold text-encre">Assemblées / <em>foras</em> de fokontany</td>
+                <td class="py-3.5 px-4 text-ardoise">Recenser les urgences, prioriser les besoins, désigner des délégués</td>
+                <td class="py-3.5 px-4 text-ardoise">Faible régularité hors crises ou projets financés ; risque de captation par des notables</td>
+              </tr>
+              <tr data-level="Fokontany">
+                <td class="py-3.5 px-4"><span class="rounded-lg bg-foret/15 text-foretClair px-2.5 py-1 text-xs font-semibold">Fokontany</span></td>
+                <td class="py-3.5 px-4 font-semibold text-encre"><em>Dina</em> / régulation communautaire</td>
+                <td class="py-3.5 px-4 text-ardoise">Gérer les ressources locales, la sécurité de proximité, les conflits</td>
+                <td class="py-3.5 px-4 text-ardoise">Parfois contourné ou instrumentalisé ; tension avec le droit commun</td>
+              </tr>
+              <tr data-level="Commune">
+                <td class="py-3.5 px-4"><span class="rounded-lg bg-brique/20 text-briqueFonce px-2.5 py-1 text-xs font-semibold">Commune</span></td>
+                <td class="py-3.5 px-4 font-semibold text-encre">Budget participatif (PBP)</td>
+                <td class="py-3.5 px-4 text-ardoise">Associer les habitants à l'affectation d'une part de l'investissement communal</td>
+                <td class="py-3.5 px-4 text-ardoise">Méconnaissance du dispositif par le public ; dépendance à l'appui externe</td>
+              </tr>
+              <tr data-level="Commune">
+                <td class="py-3.5 px-4"><span class="rounded-lg bg-brique/20 text-briqueFonce px-2.5 py-1 text-xs font-semibold">Commune</span></td>
+                <td class="py-3.5 px-4 font-semibold text-encre">Structures locales de concertation (SLC)</td>
+                <td class="py-3.5 px-4 text-ardoise">Dialogue multi-acteurs (élus, société civile, services techniques)</td>
+                <td class="py-3.5 px-4 text-ardoise">Représentativité inégale (jeunes, secteur privé informel, femmes) ; fragilité sans budget</td>
+              </tr>
+              <tr data-level="Transverse">
+                <td class="py-3.5 px-4"><span class="rounded-lg bg-ocre/25 text-ocre px-2.5 py-1 text-xs font-semibold">Transverse</span></td>
+                <td class="py-3.5 px-4 font-semibold text-encre">Outils de redevabilité sociale</td>
+                <td class="py-3.5 px-4 text-ardoise">Affichage budgétaire, fiches de suivi de chantier, audits sociaux</td>
+                <td class="py-3.5 px-4 text-ardoise">Peu d'opposabilité juridique et faible diffusion dans les zones enclavées</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="card-surface rounded-2xl p-6 space-y-3">
+          <h3 class="font-editorial font-semibold text-xl text-briqueFonce">Pourquoi la participation reste souvent « de façade »</h3>
+          <ul class="space-y-2.5 text-sm text-ardoise list-disc pl-5">
+            <li><strong class="text-encre">Asymétrie d'information et de technicité :</strong> budgets et plans peu traduits en formats visuels ou accessibles.</li>
+            <li><strong class="text-encre">Dépendance aux projets et aux bailleurs :</strong> fragilité des PBP ou SLC à l'arrêt de l'appui externe.</li>
+            <li><strong class="text-encre">Faiblesse des marges budgétaires :</strong> part discrétionnaire minime soumise à l'arbitrage citoyen.</li>
+            <li><strong class="text-encre">Filtre de la représentation locale :</strong> goulots d'étranglement entre <em>fora</em>, délégués et conseil communal.</li>
+          </ul>
+        </div>
+
+        <div class="card-surface rounded-2xl p-6 space-y-3">
+          <h3 class="font-editorial font-semibold text-xl text-foretClair">Leviers pour rendre ces dispositifs effectifs</h3>
+          <ul class="space-y-2.5 text-sm text-ardoise list-disc pl-5">
+            <li><strong class="text-encre">Fermer la boucle du retour d'information :</strong> publier ce qui est retenu, écarté (et pourquoi) et l'exécution à mi-parcours.</li>
+            <li><strong class="text-encre">Ancrer dans le cycle budgétaire légal :</strong> synchroniser consultations, budget primitif et reddition des comptes.</li>
+            <li><strong class="text-encre">Élargir au-delà des « habitués » :</strong> créneaux et formats dédiés aux jeunes, commerçants informels et usagers.</li>
+            <li><strong class="text-encre">Lier redevabilité et contrôle civique :</strong> articuler SLC, comités de gestion et signalement conjoint.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PARTIE 3 : SECTEURS & AXES ========== -->
+    <section id="secteurs-axes" class="part-section space-y-8" data-title="3. 5 Secteurs &amp; Axes">
+
+      <div class="border-b border-foret/25 pb-4">
+        <p class="text-xs font-semibold uppercase tracking-wider text-brique">Preuves sectorielles &amp; ingénierie</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-foretClair mt-1">5 secteurs concrets &amp; 3 axes d'approfondissement</h2>
+        <p class="text-sm sm:text-base text-ardoise mt-2 max-w-3xl">
+          Dans ces secteurs, le citoyen est souvent traité comme bénéficiaire passif ou contribuable d'appoint (cotisations, taxes informelles), rarement comme co-auditeur.
+        </p>
+      </div>
+
+      <div class="card-surface rounded-2xl p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap gap-2 no-print" role="tablist" aria-label="Secteurs">
+          <button type="button" role="tab" aria-selected="true" data-sector="mines" class="sector-tab rounded-xl px-4 py-2 text-sm font-semibold bg-foret text-parchemin">Mines</button>
+          <button type="button" role="tab" aria-selected="false" data-sector="agriculture" class="sector-tab rounded-xl px-4 py-2 text-sm font-semibold bg-sable text-encre hover:bg-foret/20">Agriculture</button>
+          <button type="button" role="tab" aria-selected="false" data-sector="finance" class="sector-tab rounded-xl px-4 py-2 text-sm font-semibold bg-sable text-encre hover:bg-foret/20">Finance</button>
+          <button type="button" role="tab" aria-selected="false" data-sector="education" class="sector-tab rounded-xl px-4 py-2 text-sm font-semibold bg-sable text-encre hover:bg-foret/20">Éducation</button>
+          <button type="button" role="tab" aria-selected="false" data-sector="sante" class="sector-tab rounded-xl px-4 py-2 text-sm font-semibold bg-sable text-encre hover:bg-foret/20">Santé</button>
+        </div>
+
+        <div id="sectorPanel" class="rounded-2xl bg-sable border border-foret/25 p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 id="sectorTitle" class="font-editorial text-2xl font-bold text-foretClair">Secteur minier</h3>
+            <span id="sectorBadge" class="rounded-full bg-brique/20 text-briqueFonce px-3 py-1 text-xs font-semibold">Ristournes &amp; artisanat</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-parchemin rounded-xl p-4 border border-foret/15">
+              <p class="text-xs font-semibold uppercase tracking-wider text-ardoise mb-1">Mécanisme d'exclusion observé</p>
+              <p id="sectorMechanism" class="text-sm text-encre leading-relaxed">
+                Les ristournes minières (censées financer l'investissement local, comme l'a souligné un audit de la Cour des comptes sur des versements liés à Ambatovy avant leur suspension en 2020) souffrent d'une gouvernance inégale et d'un contrôle citoyen limité ; l'extraction artisanale (centaines de milliers d'acteurs) reste largement informelle.
+              </p>
+            </div>
+            <div class="bg-parchemin rounded-xl p-4 border border-foret/15">
+              <p class="text-xs font-semibold uppercase tracking-wider text-brique mb-1">Effet sur le citoyen et le développement</p>
+              <p id="sectorImpact" class="text-sm text-encre leading-relaxed">
+                Les riverains subissent les nuisances ou l'attente de retombées sans visibilité sur l'affectation des fonds, ce qui nourrit les conflits autour des permis et des projets.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <article class="card-surface rounded-2xl p-6 space-y-3">
+          <span class="inline-block rounded-lg bg-foret/15 text-foretClair px-2.5 py-1 text-xs font-semibold">Axe A • Afrique</span>
+          <h3 class="font-editorial text-xl font-bold text-foretClair">Budgets participatifs &amp; redevabilité</h3>
+          <p class="text-sm text-ardoise leading-relaxed">
+            Les expériences africaines durables reposent sur une règle chiffrée et publique, des critères objectifs et une reddition de comptes obligatoire. À Madagascar, privilégier un <strong class="text-encre">guichet participatif ciblé</strong> (pistes, bornes-fontaines, salles de classe) avec affichage en malgache et suivi photo.
+          </p>
+        </article>
+
+        <article class="card-surface rounded-2xl p-6 space-y-3">
+          <span class="inline-block rounded-lg bg-brique/20 text-briqueFonce px-2.5 py-1 text-xs font-semibold">Axe B • Mémoire / Plaidoyer</span>
+          <h3 class="font-editorial text-xl font-bold text-foretClair">Plan de diagnostic structuré</h3>
+          <ol class="text-sm text-ardoise space-y-1.5 list-decimal pl-4 leading-relaxed">
+            <li><strong class="text-encre">Problématique :</strong> verrou de développement, pas seul déficit démocratique.</li>
+            <li><strong class="text-encre">Cadre d'analyse :</strong> droit (<em>Fokonolona</em>) vs. pratique.</li>
+            <li><strong class="text-encre">Preuves sectorielles :</strong> mines, agriculture, finance, école, santé.</li>
+            <li><strong class="text-encre">Scénarios de réforme :</strong> loi/opposabilité vs. ingénierie civique.</li>
+          </ol>
+        </article>
+
+        <article class="card-surface rounded-2xl p-6 space-y-3">
+          <span class="inline-block rounded-lg bg-ocre/25 text-ocre px-2.5 py-1 text-xs font-semibold">Axe C • Protocole</span>
+          <h3 class="font-editorial text-xl font-bold text-foretClair">Consultation de fokontany (J-15 à J+7)</h3>
+          <ul class="text-sm text-ardoise space-y-1.5 list-disc pl-4 leading-relaxed">
+            <li><strong class="text-encre">J-15 à J-7 :</strong> plafond financier réel, règles et calendrier.</li>
+            <li><strong class="text-encre">Jour J :</strong> quotas de parole (jeunes, femmes, informel).</li>
+            <li><strong class="text-encre">J+7 :</strong> PV affiché (retenus, rejetés, reportés).</li>
+            <li><strong class="text-encre">Chantier :</strong> binôme de suivi + canal de signalement.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== PARTIE 4 : AUDIT SOCIAL ========== -->
+    <section id="audit-social" class="part-section space-y-6" data-title="4. Grille d'Audit Social">
+
+      <div class="border-b border-foret/25 pb-4 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-brique">Outil pratique de terrain</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-foretClair mt-1">Grille d'audit social citoyen interactive</h2>
+          <p class="text-sm sm:text-base text-ardoise mt-1 max-w-3xl">
+            Évaluez une commune sur 5 piliers (15 critères, note de 0 à 3, score max 45). Sauvegarde automatique dans votre navigateur.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <div class="inline-flex rounded-xl bg-sable p-1 border border-foret/25" role="group" aria-label="Contexte communal">
+            <button type="button" id="ctxRuralBtn" class="ctx-btn rounded-lg px-3 py-1.5 text-xs font-semibold bg-foret text-parchemin">Commune rurale</button>
+            <button type="button" id="ctxUrbainBtn" class="ctx-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-encre hover:bg-sable/70">Commune urbaine</button>
+          </div>
+          <button type="button" id="copySummaryBtn" class="rounded-xl bg-brique text-parchemin px-3.5 py-2 text-xs font-semibold hover:bg-briqueFonce transition">
+            Copier le résumé
+          </button>
+          <button type="button" id="printAuditBtn" class="rounded-xl border border-foret/40 bg-sable text-foretClair px-3.5 py-2 text-xs font-semibold hover:bg-foret/15 transition">
+            Imprimer / PDF
+          </button>
+          <button type="button" id="resetAuditBtn" class="rounded-xl border border-brique/40 bg-sable text-briqueFonce px-3.5 py-2 text-xs font-semibold hover:bg-brique/15 transition">
+            Réinitialiser
+          </button>
+        </div>
+      </div>
+
+      <div id="copyFeedback" class="hidden rounded-xl bg-foret text-parchemin px-4 py-2.5 text-sm no-print"></div>
+
+      <div class="card-surface rounded-2xl p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+        <div class="space-y-1">
+          <p class="text-xs font-semibold uppercase tracking-wider text-ardoise">Contexte sélectionné</p>
+          <p id="contextBadgeText" class="font-editorial text-xl font-bold text-foretClair">Commune rurale</p>
+          <p id="contextFocusText" class="text-xs text-ardoise leading-relaxed">
+            Focus : dotations, ristournes, pistes, bornes-fontaines, CSB, sécurisation foncière et dina.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-baseline justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-ardoise">Score global</span>
+            <span id="auditTotalDisplay" class="text-2xl font-bold text-foretClair">0 / 45 (0%)</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-sable overflow-hidden border border-foret/25">
+            <div id="auditGlobalBar" class="h-full bg-gradient-to-r from-foret to-brique transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <p id="auditMaturityLabel" class="text-xs font-medium text-briqueFonce">Niveau : Non évalué / Défaillant</p>
+        </div>
+
+        <div id="pillarBarsContainer" class="space-y-2 text-xs"></div>
+      </div>
+
+      <div class="rounded-2xl bg-sable border border-foret/25 p-4 sm:p-5 text-xs sm:text-sm text-ardoise flex flex-col sm:flex-row gap-3 justify-between">
+        <div><strong class="text-encre">Garde-fou :</strong> Séparer le fait du soupçon (parler d'<em>absence de justification</em> ou d'<em>écart d'exécution</em>, jamais de « détournement » sans décision probante).</div>
+        <div class="shrink-0 font-medium text-foretClair">Échelle : 0 Absent • 1 Formel • 2 Partiel • 3 Opposable</div>
+      </div>
+
+      <div id="auditPillarsRoot" class="space-y-5"></div>
+    </section>
+
+  </main>
+
+  <!-- ============ CRÉDIT ============ -->
+  <div class="credit">Document créé par <strong>TANY MASINA</strong></div>
+
+  <!-- ============ PAGER ============ -->
+  <div class="pager-bar" role="navigation" aria-label="Navigation entre parties">
+    <button class="pager-btn" id="prevBtn" type="button">← Précédent</button>
+    <span class="pager-status" id="pagerStatus">1. En-tête &amp; Synthèse</span>
+    <button class="pager-btn" id="nextBtn" type="button">Suivant →</button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'mg_audit_social_v1';
+
+      /* =========================================================
+         DONNÉES
+      ========================================================= */
+      const SECTORS = {
+        mines: {
+          title: 'Secteur minier',
+          badge: 'Ristournes & artisanat',
+          mechanism: "Les ristournes minières (censées financer l'investissement local, comme l'a souligné un audit de la Cour des comptes sur des versements liés à Ambatovy avant leur suspension en 2020) souffrent d'une gouvernance inégale et d'un contrôle citoyen limité ; l'extraction artisanale (centaines de milliers d'acteurs) reste largement informelle.",
+          impact: "Les riverains subissent les nuisances ou l'attente de retombées sans visibilité sur l'affectation des fonds, ce qui nourrit les conflits autour des permis et des projets.",
+        },
+        agriculture: {
+          title: 'Secteur agricole & foncier',
+          badge: 'Double régime & coopératives',
+          mechanism: "Double régime foncier et lenteur de la sécurisation : la certification reste minoritaire, les droits collectifs des Fokonolona peinent à être reconnus juridiquement, et les coopératives (encadrées notamment par la loi n° 2023-016) excluent de fait les exploitants non affiliés ou informels.",
+          impact: "Peur de l'éviction ou des litiges fonciers, faible incitation à investir durablement dans les sols et dépendance aux intermédiaires.",
+        },
+        finance: {
+          title: 'Secteur financier',
+          badge: 'Inclusion & mobile money',
+          mechanism: "Malgré les stratégies nationales d'inclusion financière (dont la dynamique 2024-2028) et l'essor du paiement mobile, l'accès au crédit formel, à l'assurance et à la gouvernance des institutions reste restreint pour les ménages ruraux et l'informel.",
+          impact: "Recours à l'usure ou à l'épargne informelle, impossibilité de lisser les chocs climatiques ou agricoles.",
+        },
+        education: {
+          title: 'Secteur de l’éducation',
+          badge: 'Cotisations & gestion locale',
+          mechanism: "La gestion scolaire locale (comités de parents/établissements et approches de redevabilité sociale) est souvent tirée par les cotisations des familles quand les dotations sont insuffisantes.",
+          impact: "Les parents paient sans toujours peser sur la qualité pédagogique ni sur l'affectation des ressources ; décrochage accru des plus pauvres.",
+        },
+        sante: {
+          title: 'Secteur de la santé',
+          badge: 'CSB & continuité des soins',
+          mechanism: "Participation souvent limitée à la mobilisation ponctuelle ou aux comités de santé locaux sans pouvoir réel sur la disponibilité des médicaments, l'orientation des budgets ou la qualité de l'accueil.",
+          impact: "Automédication, retard de soins et défiance envers les centres de santé de base.",
+        },
+      };
+
+      const LOOP_DETAILS = {
+        1: "Étape 01 — Participation locale faible : les espaces de fokontany et de communes manquent de régularité, de marges budgétaires et d'inclusion des jeunes ou de l'informel.",
+        2: "Étape 02 — Opacité & clientélisme : sans affichage budgétaire lisible ni reddition de comptes, les arbitrages se ferment et favorisent les captations.",
+        3: "Étape 03 — Défiance envers l'État : l'écart entre promesses et services visibles alimente le cynisme civique, les tensions sociales et les cycles de rupture.",
+        4: "Étape 04 — Déséquilibres sectoriels : mines, foncier, finance, école et santé reproduisent l'exclusion, réduisant l'efficacité du développement national.",
+      };
+
+      const AUDIT_PILLARS = [
+        {
+          id: 'A',
+          title: 'A. Transparence budgétaire et financière',
+          proofHint: 'Photo de l’affichage communal, fiche « budget citoyen », registre des délibérations.',
+          adjustment: {
+            rural: 'Focus rural : dotations, ristournes minières/locales, aides de projets.',
+            urbain: 'Focus urbain : taxes de marché, stationnement, collecte des déchets.',
+          },
+          criteria: [
+            { id: 'A1', label: 'Affichage du budget primitif et du compte administratif' },
+            { id: 'A2', label: 'Publication des marchés publics, contrats et subventions' },
+            { id: 'A3', label: 'Lisibilité des lignes de recettes et dépenses (malgache / formats simples)' },
+          ],
+        },
+        {
+          id: 'B',
+          title: 'B. Participation et concertation',
+          proofHint: 'PV de réunion, liste de présence segmentée, note de synthèse affichée.',
+          adjustment: {
+            rural: 'Focus rural : vigilance contre la captation par les notables locaux.',
+            urbain: 'Focus urbain : attention aux locataires et travailleurs informels.',
+          },
+          criteria: [
+            { id: 'B1', label: 'Tenue régulière des foras / assemblées de fokontany' },
+            { id: 'B2', label: 'Représentation effective (femmes, jeunes, secteur informel)' },
+            { id: 'B3', label: 'Retour d’information sur les décisions retenues ou rejetées' },
+          ],
+        },
+        {
+          id: 'C',
+          title: 'C. Qualité et continuité des services',
+          proofHint: 'Constat d’usagers, photos avant/après, horaires réels d’ouverture.',
+          adjustment: {
+            rural: 'Focus rural : pistes, bornes-fontaines, CSB, écoles de fokontany.',
+            urbain: 'Focus urbain : voirie, drainage, déchets, éclairage public.',
+          },
+          criteria: [
+            { id: 'C1', label: 'Accès physique et coût réel cohérent avec les tarifs officiels' },
+            { id: 'C2', label: 'Disponibilité des intrants, équipements et personnel' },
+            { id: 'C3', label: 'Maintenance et propreté des infrastructures publiques' },
+          ],
+        },
+        {
+          id: 'D',
+          title: 'D. Redevabilité et gestion des plaintes',
+          proofHint: 'Cahier ou registre de doléances, accusés de réception, suivi de cas.',
+          adjustment: {
+            rural: 'Focus rural : relais fokontany + comité mixte de suivi.',
+            urbain: 'Focus urbain : guichet physique/numérique, médiation de quartier.',
+          },
+          criteria: [
+            { id: 'D1', label: 'Existence d’un canal de signalement accessible et connu' },
+            { id: 'D2', label: 'Délai et qualité de traitement des réclamations' },
+            { id: 'D3', label: 'Protection des lanceurs d’alerte et témoins locaux' },
+          ],
+        },
+        {
+          id: 'E',
+          title: 'E. Retombées locales et équité',
+          proofHint: 'Carte des chantiers, fiches de réception de travaux, avis riverains.',
+          adjustment: {
+            rural: 'Focus rural : sécurisation foncière, dina, retombées minières/agricoles.',
+            urbain: 'Focus urbain : relocalisation, accès aux étals, gestion des nuisances.',
+          },
+          criteria: [
+            { id: 'E1', label: 'Cohérence entre besoins exprimés et chantiers lancés' },
+            { id: 'E2', label: 'Respect des clauses sociales, foncières et environnementales' },
+            { id: 'E3', label: 'Partage clair des bénéfices (emplois locaux, redevances)' },
+          ],
+        },
+      ];
+
+      /* =========================================================
+         ÉTAT AUDIT
+      ========================================================= */
+      function getDefaultState() {
+        const scores = {};
+        const notes = {};
+        AUDIT_PILLARS.forEach((p) => {
+          notes[p.id] = '';
+          p.criteria.forEach((c) => { scores[c.id] = 0; });
+        });
+        return { context: 'rural', scores, notes };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getDefaultState();
+          const parsed = JSON.parse(raw);
+          const def = getDefaultState();
+          return {
+            context: parsed.context === 'urbain' ? 'urbain' : 'rural',
+            scores: { ...def.scores, ...(parsed.scores || {}) },
+            notes: { ...def.notes, ...(parsed.notes || {}) },
+          };
+        } catch (err) { return getDefaultState(); }
+      }
+
+      let auditState = loadState();
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(auditState)); }
+        catch (err) { /* ignore */ }
+      }
+
+      /* =========================================================
+         PAGINATION + DRAWER
+      ========================================================= */
+      const parts = Array.from(document.querySelectorAll('section.part-section'));
+      const drawerLinks = Array.from(document.querySelectorAll('.drawer-link'));
+      const menuToggle = document.getElementById('menuToggle');
+      const menuOverlay = document.getElementById('menuOverlay');
+      const menuDrawer = document.getElementById('menuDrawer');
+      const drawerClose = document.getElementById('drawerClose');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const pagerStatus = document.getElementById('pagerStatus');
+      const navProgress = document.getElementById('navProgress');
+
+      let currentIdx = 0;
+
+      function openDrawer() {
+        menuDrawer.classList.add('open');
+        menuOverlay.classList.add('open');
+        menuToggle.setAttribute('aria-expanded', 'true');
+      }
+      function closeDrawer() {
+        menuDrawer.classList.remove('open');
+        menuOverlay.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+
+      menuToggle.addEventListener('click', () => {
+        if (menuDrawer.classList.contains('open')) closeDrawer();
+        else openDrawer();
+      });
+      menuOverlay.addEventListener('click', closeDrawer);
+      drawerClose.addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeDrawer();
+      });
+
+      function showPart(idx, opts = {}) {
+        idx = Math.max(0, Math.min(parts.length - 1, idx));
+        parts.forEach((p, i) => p.classList.toggle('active', i === idx));
+        currentIdx = idx;
+
+        drawerLinks.forEach((link, i) => {
+          link.classList.toggle('active', i === idx);
+        });
+
+        prevBtn.disabled = idx === 0;
+        nextBtn.disabled = idx === parts.length - 1;
+
+        const title = parts[idx].dataset.title || '';
+        pagerStatus.textContent = title;
+        navProgress.textContent = `${idx + 1} / ${parts.length}`;
+
+        if (opts.scrollTop !== false) {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      }
+
+      drawerLinks.forEach((link, i) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          showPart(i);
+          closeDrawer();
+        });
+      });
+
+      prevBtn.addEventListener('click', () => showPart(currentIdx - 1));
+      nextBtn.addEventListener('click', () => showPart(currentIdx + 1));
+
+      /* =========================================================
+         RENDU GRILLE AUDIT
+      ========================================================= */
+      function renderAuditGrid() {
+        const root = document.getElementById('auditPillarsRoot');
+        if (!root) return;
+
+        const isRural = auditState.context === 'rural';
+        document.getElementById('contextBadgeText').textContent = isRural ? 'Commune rurale' : 'Commune urbaine';
+        document.getElementById('contextFocusText').textContent = isRural
+          ? 'Focus : dotations, ristournes, pistes, bornes-fontaines, CSB, sécurisation foncière et dina.'
+          : 'Focus : taxes de marché, stationnement, collecte des déchets, voirie, drainage et fokontany denses.';
+
+        document.getElementById('ctxRuralBtn').className =
+          'ctx-btn rounded-lg px-3 py-1.5 text-xs font-semibold ' +
+          (isRural ? 'bg-foret text-parchemin' : 'text-encre hover:bg-sable/70');
+        document.getElementById('ctxUrbainBtn').className =
+          'ctx-btn rounded-lg px-3 py-1.5 text-xs font-semibold ' +
+          (!isRural ? 'bg-foret text-parchemin' : 'text-encre hover:bg-sable/70');
+
+        root.innerHTML = '';
+
+        AUDIT_PILLARS.forEach((pillar) => {
+          const pillarScore = pillar.criteria.reduce((sum, c) => sum + (Number(auditState.scores[c.id]) || 0), 0);
+          const card = document.createElement('div');
+          card.className = 'card-surface rounded-2xl p-5 sm:p-6 space-y-4';
+
+          const adjText = isRural ? pillar.adjustment.rural : pillar.adjustment.urbain;
+
+          card.innerHTML = `
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-foret/20 pb-3">
+              <div>
+                <h3 class="font-editorial text-xl font-bold text-foretClair">${pillar.title}</h3>
+                <p class="text-xs text-briqueFonce font-medium mt-0.5">${adjText}</p>
+              </div>
+              <span class="rounded-xl bg-sable border border-foret/25 px-3 py-1 text-xs font-bold text-foretClair">
+                ${pillarScore} / 9
+              </span>
+            </div>
+            <div class="space-y-3" data-pillar-criteria="${pillar.id}"></div>
+            <div class="pt-1">
+              <label for="note-${pillar.id}" class="block text-xs font-semibold text-ardoise mb-1">
+                Preuves collectées &amp; observations (${pillar.proofHint})
+              </label>
+              <textarea
+                id="note-${pillar.id}"
+                rows="2"
+                placeholder="Ex. : affichage vérifié à la mairie, photo #12, PV du fora du..."
+                class="audit-note w-full rounded-xl bg-parchemin border border-foret/25 px-3.5 py-2 text-sm text-encre placeholder:text-ardoise/60 focus:outline-none focus:ring-2 focus:ring-foret/40"
+              ></textarea>
+            </div>
+          `;
+
+          const criteriaContainer = card.querySelector(`[data-pillar-criteria="${pillar.id}"]`);
+          pillar.criteria.forEach((crit) => {
+            const currentVal = Number(auditState.scores[crit.id]) || 0;
+            const row = document.createElement('div');
+            row.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-xl bg-sable/60 px-3.5 py-2.5 border border-foret/15';
+
+            const buttonsHtml = [0, 1, 2, 3].map((val) => {
+              const active = currentVal === val;
+              return `
+                <button
+                  type="button"
+                  data-crit="${crit.id}"
+                  data-val="${val}"
+                  class="score-btn w-9 h-9 rounded-lg text-xs font-bold border transition ${
+                    active
+                      ? 'bg-foret text-parchemin border-foret'
+                      : 'bg-parchemin text-encre border-foret/25 hover:border-brique'
+                  }"
+                  aria-label="Note ${val} pour ${crit.label}"
+                >${val}</button>
+              `;
+            }).join('');
+
+            row.innerHTML = `
+              <p class="text-sm text-encre font-medium">${crit.label}</p>
+              <div class="flex items-center gap-1.5 shrink-0 no-print">${buttonsHtml}</div>
+              <span class="hidden print:inline text-xs font-bold">Note : ${currentVal} / 3</span>
+            `;
+            criteriaContainer.appendChild(row);
+          });
+
+          const textarea = card.querySelector(`#note-${pillar.id}`);
+          textarea.value = auditState.notes[pillar.id] || '';
+          textarea.addEventListener('input', (e) => {
+            auditState.notes[pillar.id] = e.target.value;
+            saveState();
+          });
+
+          root.appendChild(card);
+        });
+
+        root.querySelectorAll('.score-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const critId = btn.getAttribute('data-crit');
+            const val = Number(btn.getAttribute('data-val'));
+            auditState.scores[critId] = val;
+            saveState();
+            renderAuditGrid();
+            updateAuditSummary();
+          });
+        });
+      }
+
+      function updateAuditSummary() {
+        const maxScore = 45;
+        let total = 0;
+        const barsContainer = document.getElementById('pillarBarsContainer');
+        barsContainer.innerHTML = '';
+
+        AUDIT_PILLARS.forEach((pillar) => {
+          const pScore = pillar.criteria.reduce((sum, c) => sum + (Number(auditState.scores[c.id]) || 0), 0);
+          total += pScore;
+          const pct = Math.round((pScore / 9) * 100);
+
+          const row = document.createElement('div');
+          row.innerHTML = `
+            <div class="flex justify-between text-[11px] text-ardoise mb-0.5">
+              <span class="truncate pr-2">${pillar.title}</span>
+              <span class="font-semibold text-foretClair shrink-0">${pScore}/9</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-sable overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-foret to-brique transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          `;
+          barsContainer.appendChild(row);
+        });
+
+        const pctGlobal = Math.round((total / maxScore) * 100);
+        const totalText = `${total} / ${maxScore} (${pctGlobal}%)`;
+
+        document.getElementById('auditTotalDisplay').textContent = totalText;
+        document.getElementById('auditGlobalBar').style.width = `${pctGlobal}%`;
+
+        let maturity = 'Niveau : Non évalué / Défaillant (transparence et concertation absentes)';
+        if (pctGlobal >= 75) {
+          maturity = 'Niveau : Avancé / Opposable (dispositifs vérifiés et reddition active)';
+        } else if (pctGlobal >= 50) {
+          maturity = 'Niveau : Intermédiaire (bases existantes, suivi et inclusion à renforcer)';
+        } else if (pctGlobal > 0) {
+          maturity = 'Niveau : Fragile / Formel (participation limitée ou peu documentée)';
+        }
+        document.getElementById('auditMaturityLabel').textContent = maturity;
+      }
+
+      function copyAuditSummary() {
+        const ctxLabel = auditState.context === 'rural' ? 'Commune rurale' : 'Commune urbaine';
+        let total = 0;
+        const lines = [
+          `AUDIT SOCIAL CITOYEN — MADAGASCAR (${ctxLabel})`,
+          '--------------------------------------------',
+        ];
+
+        AUDIT_PILLARS.forEach((p) => {
+          const pScore = p.criteria.reduce((sum, c) => sum + (Number(auditState.scores[c.id]) || 0), 0);
+          total += pScore;
+          lines.push(`${p.title} : ${pScore}/9`);
+          const note = (auditState.notes[p.id] || '').trim();
+          if (note) lines.push(`  Preuves/notes : ${note}`);
+        });
+
+        const pct = Math.round((total / 45) * 100);
+        lines.push('--------------------------------------------');
+        lines.push(`Score global : ${total} / 45 (${pct}%)`);
+
+        const text = lines.join('\n');
+        const feedback = document.getElementById('copyFeedback');
+
+        try {
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.left = '-9999px';
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+          feedback.textContent = 'Résumé de l’audit copié dans le presse-papiers.';
+        } catch (err) {
+          feedback.textContent = 'Copie automatique indisponible ; vous pouvez imprimer ou exporter en PDF.';
+        }
+        feedback.classList.remove('hidden');
+        setTimeout(() => feedback.classList.add('hidden'), 3500);
+      }
+
+      /* =========================================================
+         SECTEURS / BOUCLE / FILTRES
+      ========================================================= */
+      document.querySelectorAll('.sector-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const key = tab.getAttribute('data-sector');
+          const data = SECTORS[key];
+          if (!data) return;
+
+          document.querySelectorAll('.sector-tab').forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'sector-tab rounded-xl px-4 py-2 text-sm font-semibold bg-sable text-encre hover:bg-foret/20';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'sector-tab rounded-xl px-4 py-2 text-sm font-semibold bg-foret text-parchemin';
+
+          document.getElementById('sectorTitle').textContent = data.title;
+          document.getElementById('sectorBadge').textContent = data.badge;
+          document.getElementById('sectorMechanism').textContent = data.mechanism;
+          document.getElementById('sectorImpact').textContent = data.impact;
+        });
+      });
+
+      document.querySelectorAll('.loop-step').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const step = btn.getAttribute('data-loop');
+          document.querySelectorAll('.loop-step').forEach((b) => {
+            b.classList.remove('border-brique', 'bg-foret/15');
+            b.classList.add('border-foret/25', 'bg-sable');
+          });
+          btn.classList.remove('border-foret/25', 'bg-sable');
+          btn.classList.add('border-brique', 'bg-foret/15');
+          document.getElementById('loopDetailBox').textContent = LOOP_DETAILS[step] || '';
+        });
+      });
+
+      document.querySelectorAll('.level-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const level = btn.getAttribute('data-level');
+          document.querySelectorAll('.level-filter-btn').forEach((b) => {
+            b.className = 'level-filter-btn rounded-xl px-3.5 py-1.5 text-xs font-semibold bg-sable text-encre hover:bg-foret/20';
+          });
+          btn.className = 'level-filter-btn rounded-xl px-3.5 py-1.5 text-xs font-semibold bg-foret text-parchemin';
+
+          document.querySelectorAll('#mechanismsBody tr').forEach((tr) => {
+            const rowLevel = tr.getAttribute('data-level');
+            tr.classList.toggle('hidden', level !== 'all' && rowLevel !== level);
+          });
+        });
+      });
+
+      /* =========================================================
+         RECHERCHE (adaptée à la pagination)
+      ========================================================= */
+      const searchInput = document.getElementById('searchInput');
+      const searchResults = document.getElementById('searchResults');
+
+      function countOccurrences(haystack, needle) {
+        if (!needle) return 0;
+        let count = 0, pos = 0;
+        while ((pos = haystack.indexOf(needle, pos)) !== -1) {
+          count++;
+          pos += needle.length;
+        }
+        return count;
+      }
+
+      function applySearch(term) {
+        const clean = (term || '').trim().toLowerCase();
+        if (!searchResults) return;
+
+        if (!clean) {
+          searchResults.innerHTML = '';
+          return;
+        }
+
+        const results = [];
+        parts.forEach((part, idx) => {
+          const count = countOccurrences(part.textContent.toLowerCase(), clean);
+          if (count > 0) {
+            results.push({ idx, title: part.dataset.title || ('Partie ' + (idx + 1)), count });
+          }
+        });
+
+        if (results.length === 0) {
+          searchResults.innerHTML = '<p class="text-xs text-ardoise mt-2">Aucun résultat dans ce document.</p>';
+          return;
+        }
+
+        searchResults.innerHTML = results.map((r) =>
+          `<button type="button" class="search-result" data-idx="${r.idx}">
+            <span>${r.title}</span>
+            <span class="search-result-count">${r.count}</span>
+          </button>`
+        ).join('');
+
+        searchResults.querySelectorAll('.search-result').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            showPart(parseInt(btn.dataset.idx, 10));
+            closeDrawer();
+          });
+        });
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => applySearch(e.target.value));
+      }
+
+      /* =========================================================
+         CONTRÔLES AUDIT
+      ========================================================= */
+      document.getElementById('ctxRuralBtn').addEventListener('click', () => {
+        auditState.context = 'rural';
+        saveState();
+        renderAuditGrid();
+      });
+      document.getElementById('ctxUrbainBtn').addEventListener('click', () => {
+        auditState.context = 'urbain';
+        saveState();
+        renderAuditGrid();
+      });
+      document.getElementById('copySummaryBtn').addEventListener('click', copyAuditSummary);
+      document.getElementById('printAuditBtn').addEventListener('click', () => window.print());
+      document.getElementById('resetAuditBtn').addEventListener('click', () => {
+        auditState = getDefaultState();
+        saveState();
+        renderAuditGrid();
+        updateAuditSummary();
+      });
+
+      /* =========================================================
+         INITIALISATION
+      ========================================================= */
+      renderAuditGrid();
+      updateAuditSummary();
+      showPart(0);
+    })();
+  </script>
+</body>
+</html>
